@@ -6,10 +6,8 @@ extern "C" void sable_harbor();
 extern "C" void golden_boulder();
 
 static void run_ops() {
-    reduce_digital_root();
     compute_sample_standard_deviation();
     compute_gray_code();
-    read_circular_buffer_blocks();
 }
 
 int main() {
