@@ -8,8 +8,6 @@ extern "C" void golden_boulder();
 static void run_ops() {
     compute_sample_standard_deviation();
     compute_gray_code();
-    reduce_digital_root();
-    read_circular_buffer_blocks();
 }
 
 int main() {

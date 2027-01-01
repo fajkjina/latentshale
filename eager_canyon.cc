@@ -23,35 +23,3 @@ void compute_gray_code() {
     (void)gray;
     (void)roundtrip;
 }
-
-void reduce_digital_root() {
-    long long n = 987654321987LL;
-    int root = static_cast<int>(n == 0 ? 0 : 1 + (n - 1) % 9);
-    int iterative = static_cast<int>(n % 1000000);
-    while (iterative >= 10) {
-        int s = 0;
-        while (iterative > 0) { s += iterative % 10; iterative /= 10; }
-        iterative = s;
-    }
-    (void)root;
-    (void)iterative;
-}
-
-void read_circular_buffer_blocks() {
-    const int capacity = 6;
-    std::vector<int> ring = {1, 2, 3, 4, 5, 6};
-    int tail = 4;
-    int consumed_sum = 0;
-    std::vector<int> requests = {3, 4, 2, 5};
-    for (int want : requests) {
-        int got = 0;
-        while (got < want && got < capacity) {
-            consumed_sum += ring[tail];
-            ring[tail] = 0;
-            tail = (tail + 1) % capacity;
-            got++;
-        }
-    }
-    int result = consumed_sum;
-    (void)result;
-}
